@@ -1,0 +1,11 @@
+## 1.0.0 (2026-12-19)
+
+### ✨ New Features
+
+* add Allow backup and Spoof device as Pixel patches ([9d8f613](https://github.com/pokipoka2/chrome-mod/commit/9d8f613530ad611f08f4733ed3ba670cab1b1f39))
+* add privacy, ads and branding patches, extend dev menu ([3f6634c](https://github.com/pokipoka2/chrome-mod/commit/3f6634c399801f13c646f5e02a9594b0a6c1d3db))
+* Google Phone patches (dev menu, flag overrides, debugging, theme) ([42d0a0b](https://github.com/pokipoka2/chrome-mod/commit/42d0a0ba43e443da4ea488ab23d797f9913587f8))
+
+### 🐛 Bug Fixes
+
+* match Phenotype flag getter through FirstFlagReadHere static field ([28249cc](https://github.com/pokipoka2/chrome-mod/commit/28249cc90c0dda4cbf707520c2c43d5a7a2539a0))
