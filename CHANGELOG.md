@@ -1,3 +1,9 @@
+## [1.1.0-dev.2](https://github.com/pokipoka2/chrome-mod/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-19)
+
+### ✨ New Features
+
+* add Change package name and microG (GmsCore) support patches ([c00d59f](https://github.com/pokipoka2/chrome-mod/commit/c00d59f187141a4a63b8cf91f4bfe5cd761a4ef4))
+
 ## [1.1.0-dev.1](https://github.com/pokipoka2/chrome-mod/compare/v1.0.0...v1.1.0-dev.1) (2026-12-19)
 
 ### ✨ New Features
