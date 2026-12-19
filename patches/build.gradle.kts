@@ -13,7 +13,6 @@ plugins {
 group = "app.gphone"
 
 patches {
-    // TODO: Replace pokipoka2 with your GitHub user name.
     about {
         name = "Google Phone Morphe patches"
         description = "Dev menu, feature flag overrides, debugging and theme patches for Google Phone"
