@@ -69,12 +69,12 @@ public class DevMenuActivity extends Activity {
             root.addView(button(page, new Runnable() {
                 @Override
                 public void run() {
-                    open(new Intent(Intent.ACTION_VIEW, Uri.parse(page)).setPackage(getPackageName()));
+                    openChromePage(page);
                 }
             }));
         }
-        root.addView(text("If a page does not open from here, Chrome blocks internal URLs from other "
-                + "activities: type it in the address bar instead."));
+        root.addView(text("Chrome does not accept chrome:// links from other activities, so the address "
+                + "is copied and Chrome opens: paste it in the address bar."));
 
         root.addView(header("Shortcuts"));
         root.addView(button("Android developer options", new Runnable() {
@@ -320,6 +320,20 @@ public class DevMenuActivity extends Activity {
         } catch (Throwable t) {
             return "Chrome Dev Menu";
         }
+    }
+
+    private void openChromePage(String page) {
+        try {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("chrome page", page));
+        } catch (Throwable ignored) {
+        }
+        toast("Copied " + page + " - paste it in the address bar");
+        Intent intent = new Intent(Intent.ACTION_MAIN)
+                .setClassName(getPackageName(), "com.google.android.apps.chrome.Main")
+                .addCategory(Intent.CATEGORY_LAUNCHER)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        open(intent);
     }
 
     private void open(Intent intent) {
