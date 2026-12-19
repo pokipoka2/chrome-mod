@@ -8,31 +8,31 @@ import com.android.tools.smali.dexlib2.Opcode
  * Finds the Phenotype flag getter: the method that returns the current value of a server side
  * feature flag (Boolean, Long, Double, String...) as an Object.
  *
- * !!! THIS IS THE ONLY FRAGILE PART OF THE REPOSITORY !!!
+ * What is known (from decompiling another GMS-Phenotype app, Chrome): the flag class is
+ * obfuscated into the default package (`p000.xyz`), BUT it references the library class
+ * `com.google.android.libraries.phenotype.client.PhenotypeContextTestMode$FirstFlagReadHere`,
+ * which keeps its name. So the fingerprint looks for a class that has a static field of that type
+ * and, in it, an instance method without parameters that returns Object.
  *
- * Google Phone reads its feature flags through the Phenotype client library, which R8 obfuscates
- * differently on every release. This fingerprint is deliberately loose (library package prefix,
- * no parameters, returns Object, contains a return-object). It was written without access to a
- * specific APK, so verify it on the version you patch:
- *
- *  1. Open the APK in jadx and search for the string "Phenotype" or the package
- *     `com.google.android.libraries.phenotype`.
- *  2. Find the class that holds a flag name (String field) and a default value, and its `get()`
- *     style method returning Object.
- *  3. Adjust `definingClass`, `name`, `parameters` or add `strings`/`filters` below until the
- *     fingerprint matches exactly ONE method (see docs/2_2_1_fingerprinting.md in morphe-patcher).
- *
- * If the fingerprint cannot be matched, the patch fails with an explicit message and the
- * other patches of this repository are unaffected.
+ * !!! This is still unverified on Google Phone !!!
+ * If it fails or hooks the wrong method:
+ *  1. In jadx, text-search `FirstFlagReadHere` (Code) and open the class that uses it.
+ *  2. Look at its methods returning Object with no parameters. The right one reads the flag
+ *     name field and a default value. If several methods look alike, add a `name = "..."`
+ *     (the obfuscated name you see) to the fingerprint.
+ *  3. Rebuild. The patch is off by default and fails with a clear message when nothing matches.
  */
 object PhenotypeFlagGetterFingerprint : Fingerprint(
-    // Starts-with comparison: any class of the Phenotype client library.
-    definingClass = "Lcom/google/android/libraries/phenotype/client/",
-    // Obfuscated name, so it is not declared. Instance method without parameters.
     isStatic = false,
     returnType = "Ljava/lang/Object;",
     parameters = listOf(),
     filters = listOf(
         opcode(Opcode.RETURN_OBJECT)
-    )
+    ),
+    custom = { _, classDef ->
+        classDef.staticFields.any {
+            it.type == "Lcom/google/android/libraries/phenotype/client/" +
+                    "PhenotypeContextTestMode\$FirstFlagReadHere;"
+        }
+    }
 )
