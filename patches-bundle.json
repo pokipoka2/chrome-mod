@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T23:15:39",
-  "description": "## [1.1.0-dev.2](https://github.com/pokipoka2/chrome-mod/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-19)\n\n### ✨ New Features\n\n* add Change package name and microG (GmsCore) support patches ([c00d59f](https://github.com/pokipoka2/chrome-mod/commit/c00d59f187141a4a63b8cf91f4bfe5cd761a4ef4))",
-  "download_url": "https://github.com/pokipoka2/chrome-mod/releases/download/v1.1.0-dev.2/patches-1.1.0-dev.2.mpp",
+  "created_at": "2026-12-19T23:27:45",
+  "description": "## [1.1.0-dev.3](https://github.com/pokipoka2/chrome-mod/compare/v1.1.0-dev.2...v1.1.0-dev.3) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* dev menu chrome:// pages copy address and open Chrome ([de9a46d](https://github.com/pokipoka2/chrome-mod/commit/de9a46dfc465ae41c8f40ed43480ffbb62769438))",
+  "download_url": "https://github.com/pokipoka2/chrome-mod/releases/download/v1.1.0-dev.3/patches-1.1.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.1.0-dev.2"
+  "version": "1.1.0-dev.3"
 }
