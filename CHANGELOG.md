@@ -1,3 +1,9 @@
+## [1.1.0-dev.1](https://github.com/pokipoka2/chrome-mod/compare/v1.0.0...v1.1.0-dev.1) (2026-12-19)
+
+### ✨ New Features
+
+* retarget all patches to Chrome (com.android.chrome) ([bfe3127](https://github.com/pokipoka2/chrome-mod/commit/bfe3127cbc12acff490ab322d25e31d58b2f4dec))
+
 ## 1.0.0 (2026-12-19)
 
 ### ✨ New Features
