@@ -11,6 +11,8 @@ overrides, debugging and a custom theme.
 | **Developer menu** | on | Adds a *Phone Dev Menu* launcher icon: app info, shortcuts to Android developer options / app info, feature flag editor. Also startable with `adb shell am start -n <package>/app.gphone.extension.DevMenuActivity`. |
 | **Feature flag overrides** | **off** | Hooks the Phenotype flag getter so you can force hidden features / experiments on or off from the dev menu (no root). **Needs a fingerprint check on your version**, see below. |
 | **Custom theme** | on | Accent color (default teal `#00B8A9`) and optional AMOLED black dark theme. Options: accent color, AMOLED, accent color-name regex. |
+| **Allow backup** | on | Enables Android backup for the app data (settings, blocked numbers). |
+| **Spoof device as Pixel** | **off** | Overwrites `Build.MODEL/BRAND/...` at startup (manifest provider, no fingerprint needed) to pass device checks of Pixel-only features. Region/account gated features stay locked. |
 
 The patches and the extension (`extensions/extension`, plain Java merged into the app as a `.mpe`) are
 written for the current Morphe patcher API (`app.morphe.patcher.*`).
