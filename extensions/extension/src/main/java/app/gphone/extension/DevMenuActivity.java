@@ -1,6 +1,9 @@
 package app.gphone.extension;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -23,6 +26,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.util.Map;
 import java.util.Set;
 
@@ -75,6 +80,26 @@ public class DevMenuActivity extends Activity {
             @Override
             public void run() {
                 open(new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS));
+            }
+        }));
+
+        root.addView(button("View recent app log", new Runnable() {
+            @Override
+            public void run() {
+                showLog();
+            }
+        }));
+        root.addView(button("Copy device + app info", new Runnable() {
+            @Override
+            public void run() {
+                copyToClipboard("Phone Dev Menu info", appInfo());
+                toast("Copied");
+            }
+        }));
+        root.addView(button("Clear app cache", new Runnable() {
+            @Override
+            public void run() {
+                toast(deleteRecursively(getCacheDir()) ? "Cache cleared" : "Nothing to clear");
             }
         }));
 
@@ -201,6 +226,64 @@ public class DevMenuActivity extends Activity {
             }));
         }
         return row;
+    }
+
+    // ---------- extra tools ----------
+
+    /** Shows the last lines of this app's own log (an app can always read its own logcat). */
+    private void showLog() {
+        String log;
+        try {
+            Process process = new ProcessBuilder("logcat", "-d", "-t", "400").redirectErrorStream(true).start();
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) sb.append(line).append('\n');
+            log = sb.length() == 0 ? "(empty)" : sb.toString();
+        } catch (Throwable t) {
+            log = "Cannot read the log: " + t;
+        }
+
+        final String text = log;
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setTextSize(10);
+        view.setTypeface(android.graphics.Typeface.MONOSPACE);
+        view.setTextIsSelectable(true);
+        view.setPadding(dp(12), dp(12), dp(12), dp(12));
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(view);
+
+        new AlertDialog.Builder(this)
+                .setTitle("App log")
+                .setView(scroll)
+                .setPositiveButton("Close", null)
+                .setNeutralButton("Copy", new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface d, int which) {
+                        copyToClipboard("App log", text);
+                        toast("Copied");
+                    }
+                })
+                .show();
+    }
+
+    private void copyToClipboard(String label, String text) {
+        ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(label, text));
+    }
+
+    private static boolean deleteRecursively(java.io.File file) {
+        if (file == null || !file.exists()) return false;
+        java.io.File[] children = file.listFiles();
+        boolean any = false;
+        if (children != null) {
+            for (java.io.File child : children) {
+                any |= deleteRecursively(child);
+                child.delete();
+            }
+        }
+        return any;
     }
 
     // ---------- small UI helpers ----------

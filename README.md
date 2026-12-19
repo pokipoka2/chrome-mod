@@ -13,6 +13,10 @@ overrides, debugging and a custom theme.
 | **Custom theme** | on | Accent color (default teal `#00B8A9`) and optional AMOLED black dark theme. Options: accent color, AMOLED, accent color-name regex. |
 | **Allow backup** | on | Enables Android backup for the app data (settings, blocked numbers). |
 | **Spoof device as Pixel** | **off** | Overwrites `Build.MODEL/BRAND/...` at startup (manifest provider, no fingerprint needed) to pass device checks of Pixel-only features. Region/account gated features stay locked. |
+| **Disable analytics** | on | Turns off Firebase / Google Analytics / Crashlytics / Performance through the SDKs' manifest switches, sets consent defaults to denied, removes the measurement components. |
+| **Remove ads** | on | Removes Google Mobile Ads SDK components if present. Google Phone has few real ads, server-driven in-app promos need a version specific bytecode patch. |
+| **Remove advertising permissions** | on | Removes the advertising ID and Privacy Sandbox (Topics/Attribution) permissions; the list is editable. |
+| **Custom app name** | off | Renames the launcher entries, to tell the patched app from the original. |
 
 The patches and the extension (`extensions/extension`, plain Java merged into the app as a `.mpe`) are
 written for the current Morphe patcher API (`app.morphe.patcher.*`).
