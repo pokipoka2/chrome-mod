@@ -1,6 +1,6 @@
 package app.gphone.patches.debug
 
-import app.gphone.patches.shared.Constants.COMPATIBILITY_DIALER
+import app.gphone.patches.shared.Constants.COMPATIBILITY_CHROME
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 
@@ -11,11 +11,11 @@ import app.morphe.patcher.patch.resourceXml
 @Suppress("unused")
 val enableDebuggingPatch = patch(
     name = "Enable debugging",
-    description = "Makes Google Phone debuggable (run-as, jdb, Android Studio attach). " +
+    description = "Makes Chrome debuggable (run-as, jdb, Android Studio attach). " +
             "Can make the app slightly slower.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_DIALER)
+    compatibleWith(COMPATIBILITY_CHROME)
 
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->

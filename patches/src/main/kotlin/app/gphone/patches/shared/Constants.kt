@@ -5,22 +5,21 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 
 object Constants {
-    const val DIALER_PACKAGE = "com.google.android.dialer"
+    const val CHROME_PACKAGE = "com.android.chrome"
 
     /**
-     * Google Phone (Dialer).
+     * Google Chrome (stable).
      *
-     * IMPORTANT: Google ships Phone on APKMirror as a bundle (APKM) for most releases. If the
-     * release you use is a plain APK, change [ApkFileType.APKM] to [ApkFileType.APK] so Morphe
-     * Manager sends you to the right download page.
+     * If the release you download is an APK bundle instead of a plain APK, change
+     * [ApkFileType.APK] to [ApkFileType.APKM] so Morphe Manager sends you to the right download page.
      */
-    val COMPATIBILITY_DIALER = Compatibility(
-        name = "Google Phone",
-        packageName = DIALER_PACKAGE,
-        apkFileType = ApkFileType.APKM,
-        appIconColor = 0x1A73E8,
+    val COMPATIBILITY_CHROME = Compatibility(
+        name = "Chrome",
+        packageName = CHROME_PACKAGE,
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x4285F4,
         targets = listOf(
-            // Any version, experimental. Resource patches (debugging, dev menu, theme) are
+            // Any version, experimental. Resource patches (debugging, dev menu, privacy, labels) are
             // version independent. The bytecode patch (flag overrides) needs a fingerprint check
             // on each new version, see flags/Fingerprints.kt.
             AppTarget(

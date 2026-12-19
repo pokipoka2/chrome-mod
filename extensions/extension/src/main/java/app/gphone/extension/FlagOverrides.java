@@ -61,7 +61,7 @@ public final class FlagOverrides {
             if (override instanceof Boolean && value instanceof Boolean) return override;
             if (override instanceof String) return castString((String) override, value);
         } catch (Throwable ignored) {
-            // A broken override must never crash the phone app.
+            // A broken override must never crash the browser.
         }
         return value;
     }
@@ -70,7 +70,7 @@ public final class FlagOverrides {
 
     /**
      * Flags seen in this process, merged with the ones saved by previous runs (so the dev menu is
-     * useful even when it is the first thing started after the phone app was killed).
+     * useful even when it is the first thing started after the browser was killed).
      */
     public static Map<String, Object> getObserved(Context context) {
         Map<String, Object> result = new TreeMap<String, Object>();

@@ -1,6 +1,6 @@
 package app.gphone.patches.debug
 
-import app.gphone.patches.shared.Constants.COMPATIBILITY_DIALER
+import app.gphone.patches.shared.Constants.COMPATIBILITY_CHROME
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 
@@ -8,11 +8,11 @@ import app.morphe.patcher.patch.resourceXml
 @Suppress("unused")
 val allowBackupPatch = patch(
     name = "Allow backup",
-    description = "Enables Android backup for Google Phone so its data can be saved and restored " +
+    description = "Enables Android backup for Chrome so its data can be saved and restored " +
             "(useful before switching between the original and the patched app).",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_DIALER)
+    compatibleWith(COMPATIBILITY_CHROME)
 
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->

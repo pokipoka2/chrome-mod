@@ -1,6 +1,6 @@
 package app.gphone.patches.privacy
 
-import app.gphone.patches.shared.Constants.COMPATIBILITY_DIALER
+import app.gphone.patches.shared.Constants.COMPATIBILITY_CHROME
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.stringOption
@@ -18,14 +18,14 @@ val removeTrackingPermissionsPatch = patch(
             "You can add any other permission to remove in the option.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_DIALER)
+    compatibleWith(COMPATIBILITY_CHROME)
 
     val permissions by stringOption(
         key = "permissions",
         default = DEFAULT_PERMISSIONS,
         title = "Permissions to remove",
-        description = "Comma separated permission names. Do not remove permissions the dialer needs " +
-                "(contacts, phone, microphone...), the app would stop working."
+        description = "Comma separated permission names. Do not remove permissions the browser needs " +
+                "(camera, microphone, location...), the app would stop working."
     )
 
     execute {

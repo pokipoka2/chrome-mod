@@ -1,7 +1,7 @@
 package app.gphone.patches.flags
 
 import app.gphone.patches.devmenu.devMenuPatch
-import app.gphone.patches.shared.Constants.COMPATIBILITY_DIALER
+import app.gphone.patches.shared.Constants.COMPATIBILITY_CHROME
 import app.gphone.patches.shared.Constants.EXTENSION_FILE
 import app.gphone.patches.shared.Constants.EXT_FLAG_OVERRIDES
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -19,18 +19,18 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
  *  - records the name of every flag that is read, so the dev menu can list them,
  *  - returns the user's override instead of the server value when one is set.
  *
- * Overrides are edited in "Phone Dev Menu" and stored in the app's own SharedPreferences,
+ * Overrides are edited in "Chrome Dev Menu" and stored in the app's own SharedPreferences,
  * no root needed. Restart the app (swipe it away) after changing a flag.
  */
 @Suppress("unused")
 val flagOverridesPatch = patch(
     name = "Feature flag overrides",
-    description = "Lets you force Google Phone feature flags (hidden features, experiments) on or off " +
-            "from the Developer menu. Needs a valid fingerprint for your Google Phone version.",
+    description = "Lets you force Chrome feature flags (hidden features, experiments) on or off " +
+            "from the Developer menu. Needs a valid fingerprint for your Chrome version.",
     // Not default: the fingerprint must be checked against the APK you patch.
     default = false
 ) {
-    compatibleWith(COMPATIBILITY_DIALER)
+    compatibleWith(COMPATIBILITY_CHROME)
 
     dependsOn(devMenuPatch)
 
@@ -41,7 +41,7 @@ val flagOverridesPatch = patch(
             PhenotypeFlagGetterFingerprint.method
         } catch (e: PatchException) {
             throw PatchException(
-                "Could not find the Phenotype flag getter in this Google Phone version. " +
+                "Could not find the Phenotype flag getter in this Chrome version. " +
                         "Open flags/Fingerprints.kt and adjust PhenotypeFlagGetterFingerprint " +
                         "using jadx (see the comment in that file).",
                 e

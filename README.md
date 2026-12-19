@@ -1,39 +1,34 @@
-# 📞🧩 Google Phone Morphe patches
+# 🌐🧩 Chrome Morphe patches
 
-Morphe patches for **Google Phone** (`com.google.android.dialer`): developer menu, feature flag
-overrides, debugging and a custom theme.
+Morphe patches for **Google Chrome** (`com.android.chrome`): developer menu with `chrome://` shortcuts,
+feature flag overrides, debugging, privacy and branding patches.
 
 ## ❓ About
 
 | Patch | Default | What it does |
 | --- | --- | --- |
 | **Enable debugging** | on | Makes the app `debuggable` (`run-as`, `jdb`, Android Studio attach). |
-| **Developer menu** | on | Adds a *Phone Dev Menu* launcher icon: app info, shortcuts to Android developer options / app info, feature flag editor. Also startable with `adb shell am start -n <package>/app.gphone.extension.DevMenuActivity`. |
-| **Feature flag overrides** | **off** | Hooks the Phenotype flag getter so you can force hidden features / experiments on or off from the dev menu (no root). **Needs a fingerprint check on your version**, see below. |
-| **Custom theme** | on | Accent color (default teal `#00B8A9`) and optional AMOLED black dark theme. Options: accent color, AMOLED, accent color-name regex. |
-| **Allow backup** | on | Enables Android backup for the app data (settings, blocked numbers). |
-| **Spoof device as Pixel** | **off** | Overwrites `Build.MODEL/BRAND/...` at startup (manifest provider, no fingerprint needed) to pass device checks of Pixel-only features. Region/account gated features stay locked. |
-| **Disable analytics** | on | Turns off Firebase / Google Analytics / Crashlytics / Performance through the SDKs' manifest switches, sets consent defaults to denied, removes the measurement components. |
-| **Remove ads** | on | Removes Google Mobile Ads SDK components if present. Google Phone has few real ads, server-driven in-app promos need a version specific bytecode patch. |
+| **Allow backup** | on | Enables Android backup for the app data. |
+| **Developer menu** | on | Adds a *Chrome Dev Menu* launcher icon: shortcuts to `chrome://flags`, `version`, `inspect`, `net-export`, `gpu`..., Android developer options, app info, a log viewer, info copy, cache clearing and a feature flag editor. Also startable with `adb shell am start -n <package>/app.gphone.extension.DevMenuActivity`. |
+| **Feature flag overrides** | **off** | Hooks the Phenotype flag getter so you can force flags on or off from the dev menu (no root). **Needs a fingerprint check on your version**, see below. |
+| **Custom theme** | on | Accent color (default teal `#00B8A9`) and optional AMOLED black dark theme. May have no visible effect if Chrome strips resource names. |
+| **Disable analytics** | on | Turns off Firebase / Google Analytics / Crashlytics / Performance through the SDKs' manifest switches, sets consent defaults to denied, removes measurement components. Chrome's own metrics are native code and not affected. |
+| **Remove ads** | on | Removes Google Mobile Ads SDK components if present. |
 | **Remove advertising permissions** | on | Removes the advertising ID and Privacy Sandbox (Topics/Attribution) permissions; the list is editable. |
 | **Custom app name** | off | Renames the launcher entries, to tell the patched app from the original. |
 
-The patches and the extension (`extensions/extension`, plain Java merged into the app as a `.mpe`) are
-written for the current Morphe patcher API (`app.morphe.patcher.*`).
-
 ### ⚠️ Read before using
 
-- **Resource patches** (debugging, dev menu, theme) do not depend on the app version.
-- **Feature flag overrides** is the only bytecode patch. Google Phone is obfuscated and I wrote
-  `patches/.../flags/Fingerprints.kt` without a specific APK in hand. Open your APK in
-  [jadx](https://github.com/skylot/jadx), follow the comment in that file and adjust the fingerprint
-  until the patch applies. If it does not match, the patch stops with an explicit message and the
-  rest is unaffected (leave it unchecked in Morphe Manager).
-- **Installing**: on Pixels Google Phone is a *system app*. A re-signed APK cannot update it in place:
-  either use Morphe's root/mount install, or patch with a **different package name** (then set the
-  patched app as your default phone app) and uninstall the patched app to go back. Google-signed
-  features that need the original signature (Play-verified call screening, some Assistant bits)
-  can stop working.
+- **About extensions:** Chrome for Android does not support browser extensions and a patch cannot add
+  them. Chromium forks that do (Kiwi, etc.) are separate apps.
+- **Resource patches** (debugging, backup, dev menu, privacy, label) do not depend on the app version.
+- **Feature flag overrides** is the only bytecode patch. Chrome is obfuscated: the flag class was
+  identified in build `815410904` (it references `PhenotypeContextTestMode$FirstFlagReadHere`), the
+  exact method is not verified. Check `patches/.../flags/Fingerprints.kt` in jadx if it does not apply.
+  If it does not match, the patch stops with an explicit message and the rest is unaffected.
+- **Installing:** Chrome is a *system app* on most phones. A re-signed APK cannot update it in place:
+  either use a root/mount install or patch with a **different package name**, then uninstall the
+  patched app to go back. Google sign-in and sync may not work on a re-signed build.
 - This repository is not affiliated with Google. Use at your own risk, on your own device.
 
 ### How to use these patches

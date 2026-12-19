@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * "Phone Dev Menu". Built entirely in code (no resources), so it can be merged into any version of
+ * "Chrome Dev Menu". Built entirely in code (no resources), so it can be merged into any version of
  * the app as a precompiled extension.
  *
  * Sections: app info, shortcuts, feature flag editor.
@@ -62,6 +62,20 @@ public class DevMenuActivity extends Activity {
         root.addView(header("App"));
         root.addView(text(appInfo()));
 
+        root.addView(header("Chrome pages"));
+        String[] pages = {"chrome://flags", "chrome://version", "chrome://inspect", "chrome://net-export",
+                "chrome://gpu", "chrome://crashes", "chrome://components", "chrome://histograms"};
+        for (final String page : pages) {
+            root.addView(button(page, new Runnable() {
+                @Override
+                public void run() {
+                    open(new Intent(Intent.ACTION_VIEW, Uri.parse(page)).setPackage(getPackageName()));
+                }
+            }));
+        }
+        root.addView(text("If a page does not open from here, Chrome blocks internal URLs from other "
+                + "activities: type it in the address bar instead."));
+
         root.addView(header("Shortcuts"));
         root.addView(button("Android developer options", new Runnable() {
             @Override
@@ -76,7 +90,7 @@ public class DevMenuActivity extends Activity {
                         Uri.parse("package:" + getPackageName())));
             }
         }));
-        root.addView(button("Default phone app settings", new Runnable() {
+        root.addView(button("Default browser settings", new Runnable() {
             @Override
             public void run() {
                 open(new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS));
@@ -92,7 +106,7 @@ public class DevMenuActivity extends Activity {
         root.addView(button("Copy device + app info", new Runnable() {
             @Override
             public void run() {
-                copyToClipboard("Phone Dev Menu info", appInfo());
+                copyToClipboard("Chrome Dev Menu info", appInfo());
                 toast("Copied");
             }
         }));
@@ -104,8 +118,8 @@ public class DevMenuActivity extends Activity {
         }));
 
         root.addView(header("Feature flags"));
-        root.addView(text("Flags are listed once the phone app has read them (use the app, then come "
-                + "back). Changes apply after you swipe the phone app away and reopen it. "
+        root.addView(text("Flags are listed once the browser has read them (use the app, then come "
+                + "back). Changes apply after you swipe the browser away and reopen it. "
                 + "Requires the 'Feature flag overrides' patch."));
 
         EditText search = new EditText(this);
@@ -304,7 +318,7 @@ public class DevMenuActivity extends Activity {
         try {
             return getPackageManager().getActivityInfo(getComponentName(), 0).loadLabel(getPackageManager());
         } catch (Throwable t) {
-            return "Phone Dev Menu";
+            return "Chrome Dev Menu";
         }
     }
 

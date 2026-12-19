@@ -14,8 +14,8 @@ group = "app.gphone"
 
 patches {
     about {
-        name = "Google Phone Morphe patches"
-        description = "Dev menu, feature flag overrides, debugging and theme patches for Google Phone"
+        name = "Chrome Morphe patches"
+        description = "Dev menu, feature flag overrides, privacy and debugging patches for Chrome"
         source = "git@github.com:pokipoka2/chrome-mod.git"
         author = "pokipoka2"
         contact = "na"

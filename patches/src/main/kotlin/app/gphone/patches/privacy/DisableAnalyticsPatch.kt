@@ -1,6 +1,6 @@
 package app.gphone.patches.privacy
 
-import app.gphone.patches.shared.Constants.COMPATIBILITY_DIALER
+import app.gphone.patches.shared.Constants.COMPATIBILITY_CHROME
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.stringOption
@@ -17,7 +17,7 @@ val disableAnalyticsPatch = patch(
             "removes the measurement components. Consent defaults are set to denied.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_DIALER)
+    compatibleWith(COMPATIBILITY_CHROME)
 
     val extraPatterns by stringOption(
         key = "extraComponentRegex",
