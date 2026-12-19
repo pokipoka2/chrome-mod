@@ -1,3 +1,9 @@
+## [1.1.0-dev.3](https://github.com/pokipoka2/chrome-mod/compare/v1.1.0-dev.2...v1.1.0-dev.3) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* dev menu chrome:// pages copy address and open Chrome ([de9a46d](https://github.com/pokipoka2/chrome-mod/commit/de9a46dfc465ae41c8f40ed43480ffbb62769438))
+
 ## [1.1.0-dev.2](https://github.com/pokipoka2/chrome-mod/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-19)
 
 ### ✨ New Features
