@@ -7,6 +7,8 @@ feature flag overrides, debugging, privacy and branding patches.
 
 | Patch | Default | What it does |
 | --- | --- | --- |
+| **Change package name** | on | Installs the patched app next to the original (required when Chrome is a system app): new name `com.android.chrome.mod` by default, providers and custom permissions renamed to avoid install conflicts. |
+| **microG (GmsCore) support** | **off** | Experimental. Redirects Google Play services calls to microG / GmsCore (`app.revanced.android.gms`, install it from Morphe Manager): renamed permissions/actions/authorities, signature spoofing metadata, Play services check bypass. The app specific parts (push registration) are not included, so Chrome sign-in and sync are not guaranteed. |
 | **Enable debugging** | on | Makes the app `debuggable` (`run-as`, `jdb`, Android Studio attach). |
 | **Allow backup** | on | Enables Android backup for the app data. |
 | **Developer menu** | on | Adds a *Chrome Dev Menu* launcher icon: shortcuts to `chrome://flags`, `version`, `inspect`, `net-export`, `gpu`..., Android developer options, app info, a log viewer, info copy, cache clearing and a feature flag editor. Also startable with `adb shell am start -n <package>/app.gphone.extension.DevMenuActivity`. |
