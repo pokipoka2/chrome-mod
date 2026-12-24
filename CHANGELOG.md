@@ -1,3 +1,9 @@
+## [1.1.0-dev.4](https://github.com/pokipoka2/chrome-mod/compare/v1.1.0-dev.3...v1.1.0-dev.4) (2026-12-24)
+
+### ✨ New Features
+
+* add Dev menu line to the Chrome three-dot menu (Chrome 159) ([a1a0f99](https://github.com/pokipoka2/chrome-mod/commit/a1a0f99de7c4032f4b223a3dc5492a7e29b977a7))
+
 ## [1.1.0-dev.3](https://github.com/pokipoka2/chrome-mod/compare/v1.1.0-dev.2...v1.1.0-dev.3) (2026-12-19)
 
 ### 🐛 Bug Fixes
