@@ -34,5 +34,6 @@ object Constants {
 
     /** Smali type descriptors of the extension classes (see extensions/extension). */
     const val EXT_FLAG_OVERRIDES = "Lapp/gphone/extension/FlagOverrides;"
+    const val EXT_CHROME_MENU_HOOK = "Lapp/gphone/extension/ChromeMenuHook;"
     const val EXT_DEV_MENU_ACTIVITY_NAME = "app.gphone.extension.DevMenuActivity"
 }
